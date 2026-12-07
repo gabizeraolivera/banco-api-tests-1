@@ -1,12 +1,14 @@
 
 const request = require('supertest'); //importando supertest
 const { expect } = require('chai'); // importando chai
+require(dotenv).config(); //importando dotenv
+
 
 describe('Login', () => { // o teste principal de login, o agrupamento de teste com dois parametros
     describe('POST /login', () => { // quando fizer um POST em login
         it('Deve retornar 200 com um token em string quando usar credenciais válidas', async () => { //precisa ter esse retorno, é o teste em si
 
-            const resposta = await request('http://localhost:3000') //faz a requisicao pra localhost e guarda em resposta
+            const resposta = await request(process.env.BASE_URL) //faz a requisicao pra localhost e guarda em resposta
                 .post('/login')//chamada para a url /login, no metodo POST
                 .set('Content-Type', 'application/json')//NO SWAGGER DIZ QUE TEM QUE MANndar um content-type do tipo json
                 .send({//aqui envio o body
